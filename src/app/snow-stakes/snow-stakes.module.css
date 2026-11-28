@@ -37,6 +37,12 @@
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 .mapShell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.mapArea {
   position: relative;
   border: 1px solid rgba(200, 215, 229, .22);
   border-radius: var(--radius-md);
@@ -65,7 +71,11 @@
 .mapControls button:last-child { border-right: 0; font-size: .75rem; }
 .mapControls button:hover { background: #24394a; }
 .mapControls button:disabled { color: #536a7f; cursor: default; }
-.mapPopup { position: absolute; left: var(--popup-left); top: var(--popup-top); width: 340px; max-width: calc(100vw - 44px); max-height: 430px; overflow: auto; background: #0b1624; border: 1px solid #d8a75d; border-radius: var(--radius-md); box-shadow: 0 14px 50px #000b; z-index: 20; }
+.previewPanel { position: sticky; top: 112px; min-width: 0; background: #0b1624; border: 1px solid #d8a75d; border-radius: var(--radius-md); overflow: hidden; scroll-margin-top: 112px; }
+.previewPrompt { min-height: 310px; padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; color: var(--color-ice-200); }
+.previewPrompt > svg { color: var(--color-summit-gold-500); width: 32px; height: 32px; }
+.previewPrompt h2 { font-size: 1.2rem; font-weight: 700; color: var(--color-snow-50); margin: 0; }
+.previewPrompt p { font-size: .9rem; line-height: 1.6; margin: 0; max-width: 240px; }
 .popupHeading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 16px 12px; }
 .popupHeading h2 { font-size: 1.3rem; line-height: 1.2; font-weight: 750; margin: 0 0 4px; }
 .popupHeading .region { margin-bottom: 5px; }
@@ -79,8 +89,12 @@
 .mapFootnote p { max-width: 580px; margin: 0; }
 .mapFootnote a { text-decoration: underline; text-underline-offset: 3px; }
 .empty { position: absolute; inset: 80px 16px auto; padding: 24px; background: #0b1624ed; border: 1px solid #536a7f; border-radius: var(--radius-md); z-index: 4; }
+@media (max-width: 1000px) {
+  .mapShell { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .previewPanel { position: static; }
+  .previewPrompt { min-height: 180px; }
+}
 @media (max-width: 760px) {
-  .mapPopup { position: fixed; left: 16px; right: 16px; bottom: 16px; top: auto; width: auto; max-width: none; max-height: 70vh; }
   .mapControls { top: 8px; right: 8px; }
   .mapControls button { min-width: 36px; min-height: 36px; }
   .mapHeading { flex-direction: column; }

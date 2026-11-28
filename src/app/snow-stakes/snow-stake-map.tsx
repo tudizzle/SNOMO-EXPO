@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { snowStakeCameras } from "@/data/snow-stake-cameras";
 import { COLORADO_MAP_HEIGHT, COLORADO_MAP_WIDTH, COLORADO_MAP_SOURCE, coloradoCountyPaths, coloradoStatePath, projectColoradoCoordinates } from "@/data/colorado-geography";
 import { layoutCameraMarkers } from "@/lib/snow-stake-map";
@@ -34,12 +34,9 @@ export function SnowStakeMap() {
   const [imageRefresh, setImageRefresh] = useState(0);
   const [playerRefresh, setPlayerRefresh] = useState(0);
   const [size, setSize] = useState({ width: 1000, height: 760 });
-  const [viewport, setViewport] = useState({ left: 0, top: 0, width: 1000, height: 760 });
   const canvasRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pinnedId = useRef<string | null>(null);
-  const focusedId = useRef<string | null>(null);
+  const previewPanelRef = useRef<HTMLElement>(null);
+  const closePreviewRef = useRef<HTMLButtonElement>(null);
   const skipFocus = useRef(false);
   const markerRefs = useRef(new Map<string, HTMLButtonElement>());
   const regions = [...new Set(snowStakeCameras.map((camera) => camera.region))].sort();
@@ -49,19 +46,15 @@ export function SnowStakeMap() {
     if (!canvas) return;
     const measure = () => {
       setSize({ width: canvas.clientWidth, height: canvas.clientHeight });
-      const view = viewportRef.current;
-      if (view) setViewport({ left: view.scrollLeft, top: view.scrollTop, width: view.clientWidth, height: view.clientHeight });
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(canvas);
-    if (viewportRef.current) observer.observe(viewportRef.current);
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     setImageRefresh(Date.now());
-    return () => { if (closeTimer.current) clearTimeout(closeTimer.current); };
   }, []);
 
   useEffect(() => {
@@ -83,34 +76,19 @@ export function SnowStakeMap() {
     (region === "All regions" || camera.region === region) &&
     `${camera.resort} ${camera.name} ${camera.region}`.toLowerCase().includes(normalizedQuery),
   );
-
-  function cancelClose() {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    closeTimer.current = null;
-  }
+  const activeCamera = visibleMarkers.find(({ camera }) => camera.id === activeId)?.camera;
 
   function openCamera(id: string) {
-    cancelClose();
     setActiveId(id);
   }
 
-  function scheduleClose() {
-    if (pinnedId.current || focusedId.current) return;
-    cancelClose();
-    closeTimer.current = setTimeout(() => {
-      if (!pinnedId.current && !focusedId.current) setActiveId(null);
-    }, 300);
-  }
-
   function dismissCamera(returnFocus = false) {
-    cancelClose();
     if (returnFocus && activeId) {
       skipFocus.current = true;
       markerRefs.current.get(activeId)?.focus();
       // A focused marker emits no new focus event when already focused.
       skipFocus.current = false;
     }
-    pinnedId.current = null;
     setActiveId(null);
   }
 
@@ -142,16 +120,13 @@ export function SnowStakeMap() {
         <p id="map-help">Hover or tap a snowflake to preview</p>
       </div>
       <div className={styles.mapShell}>
+        <div className={styles.mapArea}>
         <div className={styles.mapControls} aria-label="Map zoom">
           <button type="button" aria-label="Zoom in" disabled={zoom >= 2.5} onClick={() => setZoom((value) => Math.min(2.5, value + .5))}>+</button>
           <button type="button" aria-label="Zoom out" disabled={zoom <= 1} onClick={() => setZoom((value) => Math.max(1, value - .5))}>−</button>
           <button type="button" aria-label="Reset map zoom" onClick={() => setZoom(1)}>Reset</button>
         </div>
-        <div className={styles.mapViewport} ref={viewportRef} tabIndex={0} aria-label="Scrollable Colorado map" aria-describedby="map-help"
-          onScroll={(event) => {
-            const view = event.currentTarget;
-            setViewport({ left: view.scrollLeft, top: view.scrollTop, width: view.clientWidth, height: view.clientHeight });
-          }}>
+        <div className={styles.mapViewport} tabIndex={0} aria-label="Scrollable Colorado map" aria-describedby="map-help">
           <div className={styles.mapCanvas} ref={canvasRef} style={{ width: `${zoom * 100}%` }}>
             <svg className={styles.baseMap} viewBox={`0 0 ${COLORADO_MAP_WIDTH} ${COLORADO_MAP_HEIGHT}`} role="img" aria-label="Map of Colorado with county boundaries and cities">
               <defs>
@@ -172,45 +147,55 @@ export function SnowStakeMap() {
             </svg>
             {visibleMarkers.map(({ camera, x, y }) => {
               const isActive = camera.id === activeId;
-              const panelWidth = Math.min(340, viewport.width - 24);
-              const panelLeft = Math.max(viewport.left + 12, Math.min(viewport.left + viewport.width - panelWidth - 12, x + 22)) - x + 18;
-              const panelTop = Math.max(viewport.top + 12, Math.min(viewport.top + viewport.height - 440, y - 110)) - y + 18;
               return (
                 <div key={camera.id} className={`${styles.markerGroup} ${isActive ? styles.activeMarker : ""}`} style={{ left: x, top: y }}
-                  onPointerEnter={(event) => { if (event.pointerType === "mouse") openCamera(camera.id); }}
-                  onPointerLeave={(event) => { if (event.pointerType === "mouse") scheduleClose(); }}
-                  onFocusCapture={() => { focusedId.current = camera.id; cancelClose(); }}
-                  onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { focusedId.current = null; pinnedId.current = null; scheduleClose(); } }}>
+                  onPointerEnter={(event) => { if (event.pointerType === "mouse") openCamera(camera.id); }}>
                   <button type="button" className={`${styles.snowflake} ${camera.preview.kind === "unavailable" ? styles.offlineMarker : ""}`}
                     ref={(element) => { if (element) markerRefs.current.set(camera.id, element); else markerRefs.current.delete(camera.id); }}
                     aria-label={`${camera.resort} — ${camera.name}${camera.preview.kind === "unavailable" ? " (currently unavailable)" : ""}`}
-                    aria-expanded={isActive} aria-controls={isActive ? `preview-${camera.id}` : undefined}
+                    aria-expanded={isActive} aria-controls="camera-preview-panel"
                     onFocus={() => { if (!skipFocus.current) openCamera(camera.id); }}
-                    onClick={() => { pinnedId.current = camera.id; openCamera(camera.id); }}>
+                    onClick={(event) => {
+                      openCamera(camera.id);
+                      const fromKeyboard = event.detail === 0;
+                      window.requestAnimationFrame(() => {
+                        if (fromKeyboard) closePreviewRef.current?.focus();
+                        else if (window.matchMedia("(max-width: 1000px)").matches) {
+                          previewPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                        }
+                      });
+                    }}>
                     <Snowflake />
                   </button>
-                  {isActive ? (
-                    <div id={`preview-${camera.id}`} className={styles.mapPopup} role="region" aria-label={`${camera.resort} camera preview`}
-                      style={{ "--popup-left": `${panelLeft}px`, "--popup-top": `${panelTop}px` } as CSSProperties}
-                      onPointerEnter={cancelClose} onFocusCapture={cancelClose}>
-                      <div className={styles.popupHeading}>
-                        <div><p className={styles.region}>{camera.region}</p><h2>{camera.resort}</h2><p className={styles.cameraName}>{camera.name}</p></div>
-                        <button type="button" className={styles.closePreview} aria-label="Close camera preview" onClick={() => dismissCamera(true)}>×</button>
-                      </div>
-                      <CameraPreview key={camera.id} camera={camera} refresh={camera.preview.kind === "image" ? imageRefresh : playerRefresh} />
-                      <div className={styles.popupDetails}>
-                        <p className={styles.mode}>{camera.previewLabel}</p>
-                        {camera.note ? <p className={styles.cameraNote}>{camera.note}</p> : null}
-                        <a className={styles.sourceLink} href={camera.sourceUrl} target="_blank" rel="noopener noreferrer">Resort camera <span aria-hidden="true">↗</span><span className={styles.srOnly}> for {camera.resort} {camera.name} (new tab)</span></a>
-                      </div>
-                    </div>
-                  ) : null}
                 </div>
               );
             })}
           </div>
         </div>
         {!visibleMarkers.length ? <div className={styles.empty}><h2>No cameras match your search</h2><button type="button" onClick={() => { setQuery(""); setRegion("All regions"); }}>Show all cameras</button></div> : null}
+        </div>
+        <aside id="camera-preview-panel" ref={previewPanelRef} className={styles.previewPanel} aria-label="Camera preview">
+          {activeCamera ? (
+            <>
+              <div className={styles.popupHeading}>
+                <div><p className={styles.region}>{activeCamera.region}</p><h2>{activeCamera.resort}</h2><p className={styles.cameraName}>{activeCamera.name}</p></div>
+                <button ref={closePreviewRef} type="button" className={styles.closePreview} aria-label="Close camera preview" onClick={() => dismissCamera(true)}>×</button>
+              </div>
+              <CameraPreview key={activeCamera.id} camera={activeCamera} refresh={activeCamera.preview.kind === "image" ? imageRefresh : playerRefresh} />
+              <div className={styles.popupDetails}>
+                <p className={styles.mode}>{activeCamera.previewLabel}</p>
+                {activeCamera.note ? <p className={styles.cameraNote}>{activeCamera.note}</p> : null}
+                <a className={styles.sourceLink} href={activeCamera.sourceUrl} target="_blank" rel="noopener noreferrer">Resort camera <span aria-hidden="true">↗</span><span className={styles.srOnly}> for {activeCamera.resort} {activeCamera.name} (new tab)</span></a>
+              </div>
+            </>
+          ) : (
+            <div className={styles.previewPrompt}>
+              <Snowflake />
+              <h2>Camera preview</h2>
+              <p>Hover or tap a snowflake to see the snow here.</p>
+            </div>
+          )}
+        </aside>
       </div>
       <div className={styles.mapFootnote}>
         <p>Approximate resort locations. Nearby snowflakes are spread apart for selection; lines point to their resorts. Zoom in, then scroll to explore.</p>
