@@ -21,6 +21,7 @@ const footerColumns: FooterColumn[] = [
       { label: "Exhibitors & Floor Plan", href: "/exhibitors" },
       { label: "Schedule", href: "/schedule" },
       { label: "Swap Meet", href: "/swap-meet" },
+      { label: "Snow Stake Cams", href: "/snow-stakes" },
     ],
   },
   {

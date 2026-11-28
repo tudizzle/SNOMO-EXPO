@@ -11,6 +11,7 @@ export const publicPagePaths = [
   "/sponsor-inquiry",
   "/plan-your-visit",
   "/vendors",
+  "/snow-stakes",
 ] as const;
 
 type PageMetadata = {

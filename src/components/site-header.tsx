@@ -9,6 +9,7 @@ const navigationItems = [
   { href: "/schedule", label: "Event Schedule" },
   { href: "/swap-meet", label: "Swap Meet" },
   { href: "/sponsor", label: "Sponsors" },
+  { href: "/snow-stakes", label: "Snow Stake Cams" },
   { href: "/vendors", label: "Vendor Resource Center" },
 ];
 
