@@ -2,14 +2,22 @@
 
 Route: /snow-stakes. Sources checked November 28, 2026.
 
-The directory contains 25 public snow-stake views at 22 named ski areas. Twenty-four feeds passed the initial availability check; Echo Mountain's official player was unavailable and its card is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
+The map contains 25 public snow-stake views at 22 named ski areas. Twenty-four feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
+
+## Map and interaction
+
+Each camera view has its own snowflake button. Hover or keyboard focus opens a preview; clicking or tapping keeps it open. The preview contains the camera feed and official resort link. Close or Escape dismisses it. Phones use a fixed preview panel with an explicit close button. Search and region filters narrow the snowflakes on the map. Zoom controls enlarge the map, which can then be scrolled horizontally and vertically.
+
+Locations in src/data/snow-stake-locations.ts are OpenStreetMap ski-area polygon bounding-box centers checked November 28, 2026. The per-resort feature URLs are retained there. These are approximate resort locations, not surveyed snow-stake camera coordinates. Multiple cameras at a resort share its coordinates. Nearby snowflakes are spaced apart in screen pixels with leader lines to the original location. The map notes this approximation and displays © OpenStreetMap contributors attribution under the ODbL 1.0 license.
+
+The state outline and all 64 county outlines in src/data/colorado-geography.ts are from pinned us-atlas 3.0.1, derived from U.S. Census Bureau cartographic boundaries. The original ISC license is preserved in that file. Geometry is projected locally using a centered equirectangular projection with longitude corrected at 39° N. No map service, API key, or new runtime dependency is required.
 
 ## Feed behavior
 
 - Image requests refresh every 60 seconds while auto-refresh is enabled and the page is visible. The upstream capture interval may be slower. No fetch time is represented as a capture time.
-- The Refresh cameras button reloads images and live players. Turning off auto-refresh pauses image requests; live players retain their native playback controls.
-- Offscreen players unmount to limit simultaneous streams. All media unmounts when the page is hidden.
-- Each card retains its official source link independently of preview availability. Failed images show an unavailable message and retry on the next refresh.
+- The Refresh preview button reloads the active image or live player. Turning off auto-refresh pauses image requests; live players retain their native playback controls.
+- Only the selected preview mounts media. Closing or changing the preview unmounts the previous feed. Offscreen previews and media in hidden tabs also unmount.
+- Each preview retains its official source link independently of camera availability. Failed images show an unavailable message and retry on the next refresh.
 - Images use object-fit: contain so rulers, time stamps, and attribution are not cropped.
 - Streams and snapshots can change, go offline, or impose embedding restrictions. Playback is controlled by the provider.
 
@@ -26,7 +34,7 @@ The directory contains 25 public snow-stake views at 22 named ski areas. Twenty-
 | Copper Mountain | Snow stake | [Resort page](https://www.coppercolorado.com/the-mountain/webcams/) | [Snapshot](https://img.hdrelay.com/frames/fb469125-f1f3-459f-aeb4-98cb674e395f/default/last.jpg) |
 | Crested Butte | Official snow stake | [Resort page](https://www.skicb.com/the-mountain/mountain-conditions/mountain-cams.aspx) | [Snapshot](https://player.brownrice.com/snapshot/crestedbuttesnowstake) |
 | Crested Butte | Pow Cam | [Resort page](https://www.skicb.com/the-mountain/mountain-conditions/mountain-cams.aspx) | [Snapshot](https://player.brownrice.com/snapshot/crestedbuttepow) |
-| Echo Mountain | Snow stake | [Resort page](https://echomtn.com/mountain-conditions) | Unavailable: official player gFSvN0XiQlM has ended. Card links to resort. |
+| Echo Mountain | Snow stake | [Resort page](https://echomtn.com/mountain-conditions) | Unavailable: official player gFSvN0XiQlM has ended. Preview links to resort. |
 | Eldora | Snow stake | [Resort page](https://www.eldora.com/the-mountain/current-conditions/webcams/) | [Snapshot](https://watch.hdrelay.io/api/public/poster/cam_eldora___snow_stake_1792456287972) |
 | Keystone | North Peak snow stake | [Resort page](https://www.keystoneresort.com/the-mountain/mountain-conditions/mountain-cams.aspx) | [Snapshot](https://cache.snow.com/Mtncams/KeySnowStake.jpg) |
 | Loveland | Snow stake | [Resort page](https://skiloveland.com/webcams/) | [Snapshot](https://cams.skiloveland.com/snowcam/snowcam.jpg) |

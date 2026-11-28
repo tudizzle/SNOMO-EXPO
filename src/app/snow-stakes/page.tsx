@@ -1,13 +1,13 @@
 import { SiteHeader } from "@/components/site-header";
 import { Container } from "@/components/ui/Container";
 import { createPageMetadata } from "@/lib/seo";
-import { SnowStakeGrid } from "./snow-stake-grid";
+import { SnowStakeMap } from "./snow-stake-map";
 import styles from "./snow-stakes.module.css";
 
 export const metadata = createPageMetadata({
   title: "Colorado Snow Stake Cams | Colorado Snomo Expo",
   description:
-    "Check Colorado ski resort snow-stake cameras in one place. Browse live players and refreshing camera images, with links to the official resort feeds.",
+    "Explore Colorado snow-stake cameras on an interactive map. Hover or tap a snowflake for a live preview and a link to the official resort feed.",
   path: "/snow-stakes",
 });
 
@@ -20,11 +20,11 @@ export default function SnowStakesPage() {
           <p className="ui-eyebrow">Eyes on the mountains</p>
           <h1>Colorado Snow Stake Cams</h1>
           <p className={styles.intro}>
-            Watch the snow stack up. Find public snow-stake cameras from across
-            Colorado, then open the resort feed for a closer look.
+            Watch the snow stack up across Colorado. Hover over a snowflake for
+            a camera preview, or tap one to take a closer look.
           </p>
         </header>
-        <SnowStakeGrid />
+        <SnowStakeMap />
         <aside className={styles.notes} aria-label="About these cameras">
           <h2>Know what you’re looking at</h2>
           <p>
