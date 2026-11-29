@@ -2,20 +2,22 @@
 
 Route: /snow-stakes. Sources checked November 28, 2026.
 
-The map contains 25 public snow-stake views at 22 named ski areas. Twenty-four feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
+The skyline explorer contains 25 public snow-stake views at 22 named ski areas. Twenty-four feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
 
-## Map and interaction
+## Skyline and interaction
 
-Each camera view has its own snowflake button. Hover or keyboard focus selects a preview in a separate panel to the right of the state. The selection remains visible while moving from a marker to the panel, until another camera is selected or Close/Escape dismisses it. The panel contains the camera feed and official resort link. At viewport widths of 1000px or less, the panel is placed below the map in normal document flow. It never overlays camera markers, including when zoomed. Clicking a snowflake on small screens scrolls the panel into view. Keyboard activation moves focus to its close button; Close or Escape restores focus to the selected snowflake. Search and region filters narrow the snowflakes on the map. Zoom controls enlarge the map, which can then be scrolled horizontally and vertically.
+The interface is a stylized stencil of the Rocky Mountains viewed from the east looking west: south is on the left, north is on the right. It is an illustration, not a measured elevation profile. Exact camera locations and peak heights are not encoded.
 
-Locations in src/data/snow-stake-locations.ts are OpenStreetMap ski-area polygon bounding-box centers checked November 28, 2026. The per-resort feature URLs are retained there. These are approximate resort locations, not surveyed snow-stake camera coordinates. Multiple cameras at a resort share its coordinates. Nearby snowflakes are spaced apart in screen pixels with leader lines to the original location. The map notes this approximation and displays © OpenStreetMap contributors attribution under the ODbL 1.0 license.
+The 22 resorts are sorted by ascending latitude from src/data/snow-stake-locations.ts, then spaced evenly in one horizontal sequence. There are no connector lines, map layers, zoom controls, or region filters. Phones show a few clearly named resort stops at a time and swipe along the skyline. South/north arrow buttons scroll the range, and one resort chooser provides a direct shortcut.
 
-The state outline and all 64 county outlines in src/data/colorado-geography.ts are from pinned us-atlas 3.0.1, derived from U.S. Census Bureau cartographic boundaries. The original ISC license is preserved in that file. Geometry is projected locally using a centered equirectangular projection with longitude corrected at 39° N. No map service, API key, or new runtime dependency is required.
+Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 25 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
+
+The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouette.tsx. No photography, map service, API key, or new dependency is used. The coordinate data came from OpenStreetMap resort polygon centers checked November 28, 2026; it is used only to establish south-to-north order. Per-resort feature URLs remain in the data file, and visible attribution appears in the expandable About these cameras section. The locations are approximate, not surveyed camera positions.
 
 ## Feed behavior
 
-- Image requests refresh every 60 seconds while auto-refresh is enabled and the page is visible. The upstream capture interval may be slower. No fetch time is represented as a capture time.
-- The Refresh preview button reloads the active image or live player. Turning off auto-refresh pauses image requests; live players retain their native playback controls.
+- Image requests refresh every 60 seconds while the page is visible. The upstream capture interval may be slower. No fetch time is represented as a capture time.
+- The Refresh preview button reloads the active image or live player. Images refresh automatically each minute; live players retain their native playback controls.
 - Only the selected preview mounts media. Closing or changing the preview unmounts the previous feed. Offscreen previews and media in hidden tabs also unmount.
 - Each preview retains its official source link independently of camera availability. Failed images show an unavailable message and retry on the next refresh.
 - Images use object-fit: contain so rulers, time stamps, and attribution are not cropped.
