@@ -1,13 +1,13 @@
 import { SiteHeader } from "@/components/site-header";
 import { Container } from "@/components/ui/Container";
 import { createPageMetadata } from "@/lib/seo";
-import { SnowStakeMap } from "./snow-stake-map";
+import { SnowStakePanorama } from "./snow-stake-panorama";
 import styles from "./snow-stakes.module.css";
 
 export const metadata = createPageMetadata({
   title: "Colorado Snow Stake Cams | Colorado Snomo Expo",
   description:
-    "Explore Colorado snow-stake cameras on an interactive map. Hover or tap a snowflake for a live preview and a link to the official resort feed.",
+    "Explore Colorado snow-stake cameras from south to north along a Rocky Mountain skyline. Choose a resort for a current camera preview and the official feed.",
   path: "/snow-stakes",
 });
 
@@ -20,13 +20,12 @@ export default function SnowStakesPage() {
           <p className="ui-eyebrow">Eyes on the mountains</p>
           <h1>Colorado Snow Stake Cams</h1>
           <p className={styles.intro}>
-            Watch the snow stack up across Colorado. Hover over a snowflake for
-            a camera preview, or tap one to take a closer look.
+            Follow the Rockies from south to north. Choose a snowflake to check the snow.
           </p>
         </header>
-        <SnowStakeMap />
-        <aside className={styles.notes} aria-label="About these cameras">
-          <h2>Know what you’re looking at</h2>
+        <SnowStakePanorama />
+        <details className={styles.notes}>
+          <summary>About these cameras</summary>
           <p>
             Cameras are provided by the resorts and their camera partners. Some
             are live video; others are periodically updated images.
@@ -39,7 +38,8 @@ export default function SnowStakesPage() {
             seasonally. If a preview doesn’t play, use its resort camera link.
             Only public snow-stake views are included; some ski areas don’t publish one.
           </p>
-        </aside>
+          <p>Resort ordering uses approximate latitude from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. The silhouette is an illustration, not a measured terrain profile.</p>
+        </details>
       </Container>
     </main>
   );
