@@ -2,23 +2,31 @@
 
 Route: /snow-stakes. Sources checked November 28, 2026.
 
-The skyline explorer contains 25 public snow-stake views at 22 named ski areas. Twenty-four feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
+The skyline and terrain-map explorers contain 24 public snow-stake views at 22 named ski areas. Twenty-three of the retained feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
 
 ## Skyline and interaction
 
 The interface is a stylized stencil of the Rocky Mountains viewed from the east looking west: south is on the left, north is on the right. It is an illustration, not a measured elevation profile. Exact camera locations and peak heights are not encoded.
 
-The 22 resorts are sorted by ascending latitude from src/data/snow-stake-locations.ts, then spaced evenly in one horizontal sequence. There are no connector lines, map layers, zoom controls, or region filters. Phones show a few clearly named resort stops at a time and swipe along the skyline. South/north arrow buttons scroll the range, and one resort chooser provides a direct shortcut.
+The 22 resorts are sorted by ascending latitude from src/data/snow-stake-locations.ts, then spaced evenly in one horizontal sequence. The skyline has no connector lines, map layers, zoom controls, or region filters. Phones show a few clearly named resort stops at a time and swipe along the skyline. South/north arrow buttons scroll the range, and one resort chooser provides a direct shortcut.
 
-Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 25 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
+Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 24 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
 
-The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouette.tsx. No photography, map service, API key, or new dependency is used. The coordinate data came from OpenStreetMap resort polygon centers checked November 28, 2026; it is used only to establish south-to-north order. Per-resort feature URLs remain in the data file, and visible attribution appears in the expandable About these cameras section. The locations are approximate, not surveyed camera positions.
+The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouette.tsx. The skyline uses no photography or map service. The coordinate data came from OpenStreetMap resort polygon centers checked November 28, 2026; it establishes the skyline order and approximate resort proximity on the terrain map. Per-resort feature URLs remain in the data file, and visible attribution appears in the expandable About these cameras section. The locations are approximate, not surveyed camera positions.
+
+## Mountain terrain map
+
+A second view below the skyline provides a topographic map of the Colorado resort corridor. Approximate resort positions come from the same shared 22-resort dataset. The camera feeds are identical in both views. The terrain view focuses on the mountain resorts rather than drawing the full state or eastern plains, and nearby resort markers are grouped to keep the map readable. There are no leader lines or spider connections. Camera previews remain outside the map.
+
+The interactive map uses Leaflet 1.9.4 (BSD-2-Clause) and public OpenTopoMap raster tiles at https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png, with subdomains a/b/c and the provider's native browser caching. Tiles are requested only when needed for the visible map; no bulk downloading, proxying, or cache-busting is used. Leaflet and map tiles are initialized near the viewport. Approximate coordinates are sufficient for comparing nearby resorts; the map is not intended to pinpoint individual snow stakes.
+
+Visible map attribution credits OpenStreetMap contributors, SRTM, and OpenTopoMap under CC-BY-SA 3.0. Provider usage guidance, checked November 29, 2026: https://opentopomap.org/about#verwendung . Public tile availability is best-effort. Camera selection and official resort links remain available if the base map fails to load.
 
 ## Feed behavior
 
 - Image requests refresh every 60 seconds while the page is visible. The upstream capture interval may be slower. No fetch time is represented as a capture time.
 - The Refresh preview button reloads the active image or live player. Images refresh automatically each minute; live players retain their native playback controls.
-- Only the selected preview mounts media. Closing or changing the preview unmounts the previous feed. Offscreen previews and media in hidden tabs also unmount.
+- Within each view, only the selected preview mounts media. Closing or changing the preview unmounts the previous feed. Offscreen previews and media in hidden tabs also unmount.
 - Each preview retains its official source link independently of camera availability. Failed images show an unavailable message and retry on the next refresh.
 - Images use object-fit: contain so rulers, time stamps, and attribution are not cropped.
 - Streams and snapshots can change, go offline, or impose embedding restrictions. Playback is controlled by the provider.
@@ -46,7 +54,6 @@ The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouet
 | Purgatory | Snow stake | [Resort page](https://www.purgatory.ski/mountain/weather-conditions-webcams/) | [Snapshot](https://player.brownrice.com/snapshot/purgatorysnowstake1) |
 | Ski Cooper | Snow stake | [Resort page](https://www.skicooper.com/weather-webcams/) | [Player](https://skicooper.com:8443/stake/) |
 | Snowmass | Snow stake | [Resort page](https://www.aspensnowmass.com/four-mountains/snowmass/mountain-cams/snow-stake-time-lapse) | [Snapshot](https://g1.ipcamlive.com/player/snapshot.php?alias=5c6d8ba5a8388) |
-| Steamboat | Mid-mountain snow stake | [Resort page](https://www.steamboat.com/the-mountain/live-cams) | [Player](https://www.youtube.com/embed/lKc9xwndUK4?autoplay=1&mute=1) |
 | Steamboat | Summit snow stake | [Resort page](https://www.steamboat.com/the-mountain/live-cams) | [Player](https://www.youtube.com/embed/Vz_BJ5NJOM0?autoplay=1&mute=1) |
 | Sunlight Mountain | Snow stake | [Resort page](https://sunlightmtn.com/explore/mountain-status/) | [Snapshot](https://g1.ipcamlive.com/player/snapshot.php?alias=sunlightsnowstake) |
 | Telluride | Prospect Basin Pow Cam | [Resort page](https://tellurideskiresort.com/webcams/) | [Snapshot](https://g1.ipcamlive.com/player/snapshot.php?alias=powcam) |
@@ -55,7 +62,7 @@ The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouet
 
 ## Verification and maintenance
 
-Public image endpoints were checked for successful image responses. The Steamboat video IDs were checked against official channel/player metadata for live and embeddable status; the old summit video 8w4tZE2k7AE had ended, so the currently live Vz_BJ5NJOM0 is used. Winter Park's published Camstreamer URL is used to preserve its upstream redirect when YouTube IDs change. Echo's current player came from the official Snow Stake Cam section. Ski Cooper's official player uses HTTPS port 8443, which some visitor networks may block.
+Public image endpoints were checked for successful image responses. Steamboat uses only the summit snow stake by organizer preference. The Steamboat video IDs were checked against official channel/player metadata for live and embeddable status; the old summit video 8w4tZE2k7AE had ended, so the currently live Vz_BJ5NJOM0 is used. Winter Park's published Camstreamer URL is used to preserve its upstream redirect when YouTube IDs change. Echo's current player came from the official Snow Stake Cam section. Ski Cooper's official player uses HTTPS port 8443, which some visitor networks may block.
 
 Copper uses last.jpg, its current frame; after.jpg is an archived pre-clear image and must not be substituted. Monarch's two latest.jpg endpoints come from its official webcam.io widgets. Powderhorn's third HDRelay player (635ff9a10993474e9481957b) maps to the snow-stake camera 635ff973ec60cc4e98eca6ec. Brownrice snapshots are the og:image endpoints on the resort-linked player pages. Aspen, Telluride, and Sunlight snapshots are public IPCamLive camera endpoints for the aliases in the official embeds.
 

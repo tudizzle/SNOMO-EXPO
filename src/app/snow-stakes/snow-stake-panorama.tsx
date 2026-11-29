@@ -2,15 +2,10 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { snowStakeCameras } from "@/data/snow-stake-cameras";
-import { snowStakeLocations } from "@/data/snow-stake-locations";
+import { snowStakeResorts as southToNorthResorts } from "@/data/snow-stake-resorts";
 import { CameraPreview } from "./camera-preview";
 import { MountainSilhouette } from "./mountain-silhouette";
 import styles from "./snow-stakes.module.css";
-
-// Latitude determines the order only. Even spacing keeps the skyline readable.
-export const southToNorthResorts = [...new Set(snowStakeCameras.map((camera) => camera.resort))]
-  .sort((a, b) => snowStakeLocations[a].latitude - snowStakeLocations[b].latitude || a.localeCompare(b))
-  .map((name) => ({ name, cameras: snowStakeCameras.filter((camera) => camera.resort === name) }));
 
 function Snowflake() {
   return (

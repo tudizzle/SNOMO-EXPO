@@ -134,12 +134,6 @@ export const snowStakeCameras: SnowStakeCamera[] = [
     note: "24-hour shelf cleared at 4 PM Mountain Time; storm shelf resets separately.",
   },
   {
-    id: "steamboat-mid-mountain", resort: "Steamboat", name: "Mid-mountain snow stake", region: "Northern Mountains",
-    sourceUrl: "https://www.steamboat.com/the-mountain/live-cams",
-    previewLabel: "Live camera player",
-    preview: { kind: "embed", src: "https://www.youtube.com/embed/lKc9xwndUK4?autoplay=1&mute=1" },
-  },
-  {
     id: "steamboat-summit", resort: "Steamboat", name: "Summit snow stake", region: "Northern Mountains",
     sourceUrl: "https://www.steamboat.com/the-mountain/live-cams",
     previewLabel: "Live camera player",
