@@ -126,7 +126,7 @@ export function SnowStakePanorama() {
         </div>
         <div className={styles.rangeNavigation}>
           <p id="range-help"><span className={styles.swipeHint}>Swipe</span><span className={styles.scrollHint}>Scroll</span> across the range to explore</p>
-          <div><button type="button" onClick={() => scrollRange(-1)} aria-label="Explore farther south">←</button><button type="button" onClick={() => scrollRange(1)} aria-label="Explore farther north">→</button></div>
+          <div><button type="button" onClick={() => scrollRange(-1)} aria-label="Explore farther south"><span aria-hidden="true">←</span> South</button><button type="button" onClick={() => scrollRange(1)} aria-label="Explore farther north">North <span aria-hidden="true">→</span></button></div>
         </div>
       </div>
 
