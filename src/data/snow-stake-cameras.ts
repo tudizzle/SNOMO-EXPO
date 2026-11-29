@@ -9,7 +9,7 @@ export type SnowStakeCamera = {
   note?: string;
 };
 
-// Public resort sources and camera endpoints checked 2026-11-28.
+// Public resort sources checked 2026-11-28; Wolf Creek added 2026-11-29.
 // See docs/SNOW_STAKE_CAMERAS.md for provenance and coverage limits.
 export const snowStakeCameras: SnowStakeCamera[] = [
   {
@@ -163,5 +163,12 @@ export const snowStakeCameras: SnowStakeCamera[] = [
     sourceUrl: "https://www.winterparkresort.com/the-mountain/mountain-cams",
     previewLabel: "Live camera player",
     preview: { kind: "embed", src: "https://camstreamer.com/embed/mXhcYGDptt4PPiSEJVwxPNmUZjj1CNAjSkrBdj3s" },
+  },
+  {
+    id: "wolf-creek-base", resort: "Wolf Creek", name: "Base area webcam", region: "Southwest",
+    sourceUrl: "https://wolfcreekski.com/webcams/",
+    previewLabel: "Live camera player",
+    preview: { kind: "embed", src: "https://player.brownrice.com/embed/wolfcreektreasure" },
+    note: "Looks west across the base area from the bottom of Treasure Stoke.",
   },
 ];
