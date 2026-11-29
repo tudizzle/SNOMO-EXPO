@@ -1,5 +1,5 @@
 // Approximate resort-area centers from OpenStreetMap winter-sports polygons.
-// Checked 2026-11-28. These are not surveyed camera positions.
+// Checked 2026-11-28; Wolf Creek added 2026-11-29. Not surveyed camera positions.
 // © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright
 export const snowStakeLocations: Record<string, { latitude: number; longitude: number; sourceUrl: string }> = {
   "Arapahoe Basin": {
@@ -111,5 +111,10 @@ export const snowStakeLocations: Record<string, { latitude: number; longitude: n
     "latitude": 39.87126,
     "longitude": -105.7826,
     "sourceUrl": "https://www.openstreetmap.org/way/460246666"
+  },
+  "Wolf Creek": {
+    "latitude": 37.463965,
+    "longitude": -106.7839917,
+    "sourceUrl": "https://www.openstreetmap.org/way/530503256"
   }
 };

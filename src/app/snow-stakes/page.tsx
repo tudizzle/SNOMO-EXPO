@@ -36,7 +36,8 @@ export default function SnowStakesPage() {
             Stakes are cleared at different times, so depths aren’t directly
             comparable between resorts. Feeds may be dark, offline, or unavailable
             seasonally. If a preview doesn’t play, use its resort camera link.
-            Only public snow-stake views are included; some ski areas don’t publish one.
+            Wolf Creek’s base-area webcam is also included and labeled separately
+            from the snow-stake views.
           </p>
           <p>Resort ordering uses approximate latitude from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. The silhouette is an illustration, not a measured terrain profile.</p>
         </details>

@@ -1,16 +1,16 @@
 # Colorado snow-stake cameras
 
-Route: /snow-stakes. Sources checked November 28, 2026.
+Route: /snow-stakes. Sources checked November 28, 2026; Wolf Creek base-area webcam added November 29, 2026.
 
-The skyline explorer contains 24 public snow-stake views at 22 named ski areas. Twenty-three of the retained feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
+The skyline explorer contains 25 public camera views at 23 named ski areas: 24 snow-stake views plus Wolf Creek’s base-area webcam. Twenty-three of the retained feeds passed the initial availability check; Echo Mountain's official player was unavailable and its preview is clearly labeled with an official source link. The camera sources were extracted from official resort pages or their directly linked camera providers. Refreshing images use public snapshot endpoints; live video uses the resort's published player. No camera imagery is copied into this repository.
 
 ## Skyline and interaction
 
 The interface is a stylized stencil of the Rocky Mountains viewed from the east looking west: south is on the left, north is on the right. It is an illustration, not a measured elevation profile. Exact camera locations and peak heights are not encoded.
 
-The 22 resorts are sorted by ascending latitude from src/data/snow-stake-locations.ts, then spaced evenly in one horizontal sequence. The skyline has no connector lines, map layers, zoom controls, or region filters. Phones show a few clearly named resort stops at a time and swipe along the skyline. South/north arrow buttons scroll the range, and one resort chooser provides a direct shortcut.
+The 23 resorts are sorted by ascending latitude from src/data/snow-stake-locations.ts, then spaced evenly in one horizontal sequence. The skyline has no connector lines, map layers, zoom controls, or region filters. Phones show a few clearly named resort stops at a time and swipe along the skyline. South/north arrow buttons scroll the range, and one resort chooser provides a direct shortcut.
 
-Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 24 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
+Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 25 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
 
 The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouette.tsx. The skyline uses no photography or map service. The coordinate data came from OpenStreetMap resort polygon centers checked November 28, 2026; it is used only to establish south-to-north order. Per-resort feature URLs remain in the data file, and visible attribution appears in the expandable About these cameras section. The locations are approximate, not surveyed camera positions.
 
@@ -52,14 +52,16 @@ The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouet
 | Vail | Snow Stake Summit | [Resort page](https://www.vail.com/the-mountain/mountain-conditions/mountain-cams.aspx) | [Snapshot](https://player.brownrice.com/snapshot/vailsnowsummit) |
 | Winter Park | Snow stake | [Resort page](https://www.winterparkresort.com/the-mountain/mountain-cams) | [Player](https://camstreamer.com/embed/mXhcYGDptt4PPiSEJVwxPNmUZjj1CNAjSkrBdj3s) |
 
+| Wolf Creek | Base area webcam | [Resort page](https://wolfcreekski.com/webcams/) | [Player](https://player.brownrice.com/embed/wolfcreektreasure) |
+
 ## Verification and maintenance
 
-Public image endpoints were checked for successful image responses. Steamboat uses only the summit snow stake by organizer preference. The Steamboat video IDs were checked against official channel/player metadata for live and embeddable status; the old summit video 8w4tZE2k7AE had ended, so the currently live Vz_BJ5NJOM0 is used. Winter Park's published Camstreamer URL is used to preserve its upstream redirect when YouTube IDs change. Echo's current player came from the official Snow Stake Cam section. Ski Cooper's official player uses HTTPS port 8443, which some visitor networks may block.
+Public image endpoints were checked for successful image responses. Wolf Creek’s official Base Area iframe uses Brownrice alias wolfcreektreasure; this is distinct from its Treasure Stoke lift-line alias wolfcreektresurlift. The canonical player and its snapshot both returned HTTP 200 on November 29, 2026. Wolf Creek is explicitly labeled as a base-area webcam and sits south/left of Purgatory in the latitude order. Steamboat uses only the summit snow stake by organizer preference. The Steamboat video IDs were checked against official channel/player metadata for live and embeddable status; the old summit video 8w4tZE2k7AE had ended, so the currently live Vz_BJ5NJOM0 is used. Winter Park's published Camstreamer URL is used to preserve its upstream redirect when YouTube IDs change. Echo's current player came from the official Snow Stake Cam section. Ski Cooper's official player uses HTTPS port 8443, which some visitor networks may block.
 
 Copper uses last.jpg, its current frame; after.jpg is an archived pre-clear image and must not be substituted. Monarch's two latest.jpg endpoints come from its official webcam.io widgets. Powderhorn's third HDRelay player (635ff9a10993474e9481957b) maps to the snow-stake camera 635ff973ec60cc4e98eca6ec. Brownrice snapshots are the og:image endpoints on the resort-linked player pages. Aspen, Telluride, and Sunlight snapshots are public IPCamLive camera endpoints for the aliases in the official embeds.
 
-Recheck source pages before replacing an expired or unavailable feed. YouTube video IDs and provider camera identifiers can change. Never substitute a scenic camera or a stock image for a snow stake.
+Recheck source pages before replacing an expired or unavailable feed. YouTube video IDs and provider camera identifiers can change. Never label a scenic or base-area camera as a snow stake. Additional non-stake views require an explicit organizer request and a clear camera label, as with Wolf Creek.
 
 ## Coverage limits
 
-A public snow-stake camera was not verified for Wolf Creek, Granby Ranch, Hesperus, Silverton, Kendall Mountain, or Howelsen Hill. Wolf Creek's official webcams directory lists base, summit, and lift-line views; Granby Ranch and Hesperus publish general mountain views. These areas are excluded rather than presenting a scenic camera as a stake. This is not proof that an unlisted camera does not exist. Add other resorts only after verifying an actual public snow-stake source.
+A public snow-stake camera was not verified for Wolf Creek, Granby Ranch, Hesperus, Silverton, Kendall Mountain, or Howelsen Hill. Wolf Creek is included by organizer request with its clearly labeled Base Area webcam. Its summit and lift-line views are not included. The remaining areas are excluded rather than presenting scenic cameras as stakes. This is not proof that an unlisted camera does not exist. Add other resorts only after verifying the requested public camera source and labeling the view accurately.
