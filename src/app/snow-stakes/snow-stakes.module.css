@@ -60,27 +60,41 @@
 .srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 760px) {
   .page { padding-top: 112px; }
-  .heading { padding: 18px 0 28px; }
-  .heading h1 { max-width: 520px; }
-  .intro { font-size: .95rem; }
-  .explorerHeading { align-items: stretch; }
-  .resortSelect { width: 50%; max-width: 230px; }
+  .heading { padding: 8px 0 18px; }
+  .heading h1 { max-width: 520px; margin: 8px 0 10px; font-size: 1.8rem; }
+  .intro { font-size: .875rem; line-height: 1.45; }
+  .explorer { scroll-margin-top: 112px; }
+  .explorerHeading { gap: 12px; margin-bottom: 8px; }
+  .resortSelect { flex: 1; min-width: 0; max-width: 230px; }
+  .resortSelect select, .viewSelect select { min-height: 44px; padding-block: 8px; font-size: 1rem; }
   .eyebrow { font-size: .6rem; letter-spacing: .08em; }
-  .direction { gap: 12px; font-size: .8rem; }
+  .explorerHeading .eyebrow { max-width: 116px; margin-bottom: 4px; line-height: 1.3; }
+  .direction { gap: 8px; font-size: .75rem; white-space: nowrap; }
+  .rangeCanvas { height: 112px; }
+  .resortStop { padding-top: calc((var(--stop-top) - 88px) * .2 + 4px); }
+  .resortButton { gap: 4px; padding: 2px 4px; }
+  .snowflake { width: 32px; height: 32px; }
+  .snowflake svg { width: 22px; height: 22px; }
+  .resortName { padding: 3px 6px; font-size: .75rem; line-height: 1.25; }
+  .viewCount { padding: 0 4px; font-size: .625rem; line-height: 1.25; }
+  .rangeNavigation { padding: 4px 12px; }
+  .rangeNavigation p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rangeNavigation > div { width: 100%; justify-content: space-between; }
+  .rangeNavigation button, .iconButton { min-height: 44px; }
+  .previewPanel { margin-top: 10px; }
   .previewBody { grid-template-columns: minmax(0, 1fr); }
-  .previewHeading { padding: 16px; }
-  .previewDetails { padding: 18px 16px; }
-  .previewHeading h2 { font-size: 1.35rem; }
+  .previewHeading { padding: 4px 12px; }
+  .previewHeading .eyebrow { display: none; }
+  .previewHeading h2 { font-size: 1.1rem; }
+  .previewDetails { padding: 12px; gap: 10px; }
+  .previewDetails h3 { font-size: .9rem; }
+  .sourceLink, .refreshButton { min-height: 44px; }
+  .skylineNote { margin-top: 12px; }
   .swipeHint { display: inline; }
   .scrollHint { display: none; }
 }
-@media (max-width: 420px) {
-  .explorerHeading { flex-direction: column; gap: 14px; }
-  .resortSelect { width: 100%; max-width: none; }
-  .rangeNavigation { padding-inline: 12px; }
-  .rangeNavigation { flex-wrap: wrap; }
-  .rangeNavigation p { width: 100%; line-height: 1.5; }
-  .rangeNavigation > div { width: 100%; justify-content: space-between; }
+@media (max-width: 520px) {
+  .explorer { scroll-margin-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rangeScroller { scroll-behavior: auto; }

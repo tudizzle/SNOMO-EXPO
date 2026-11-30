@@ -12,6 +12,8 @@ The 23 resorts are sorted by ascending latitude from src/data/snow-stake-locatio
 
 Each resort has one snowflake. Hover or keyboard focus selects its preview below the skyline; clicking or tapping reveals that preview. Resorts with more than one camera expose their additional feeds in the Camera view selector, preserving all 25 camera views. Only one preview mounts at a time. Keyboard activation focuses the preview's Close button; Close or Escape restores focus to the resort stop. The selected camera persists while moving between the skyline and preview.
 
+On phones, the skyline is 112px tall with compact resort markers and a single row of south/north controls. Selecting a resort aligns the whole explorer below the fixed site header so the mountain strip and camera remain visible together. Camera images keep their full aspect ratio and all camera details remain below the preview.
+
 The mountain stencil is code-native SVG in src/app/snow-stakes/mountain-silhouette.tsx. The skyline uses no photography or map service. The coordinate data came from OpenStreetMap resort polygon centers checked November 28, 2026; it is used only to establish south-to-north order. Per-resort feature URLs remain in the data file, and visible attribution appears in the expandable About these cameras section. The locations are approximate, not surveyed camera positions.
 
 ## Feed behavior
