@@ -28,6 +28,7 @@ export function SnowStakePanorama() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [imageRefresh, setImageRefresh] = useState(0);
   const [playerRefresh, setPlayerRefresh] = useState(0);
+  const explorerRef = useRef<HTMLElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -56,8 +57,14 @@ export function SnowStakePanorama() {
     if (reveal) hoverPausedUntil.current = Date.now() + 1200;
     if (activeCamera?.resort !== name) setActiveId(resort.cameras[0].id);
     if (reveal) window.requestAnimationFrame(() => {
-      if (fromKeyboard) closeRef.current?.focus();
-      else panelRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+      const compactLayout = window.matchMedia("(max-width: 760px)").matches;
+      if (fromKeyboard) closeRef.current?.focus({ preventScroll: compactLayout });
+      if (compactLayout) {
+        // Keep the skyline and its preview together below the fixed site header.
+        explorerRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+      } else if (!fromKeyboard) {
+        panelRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "nearest" });
+      }
     });
   }
 
@@ -77,7 +84,7 @@ export function SnowStakePanorama() {
   }
 
   return (
-    <section className={styles.explorer} aria-label="Snow cameras from south to north" onKeyDown={(event) => {
+    <section ref={explorerRef} className={styles.explorer} aria-label="Snow cameras from south to north" onKeyDown={(event) => {
       if (event.key === "Escape" && activeCamera) { event.preventDefault(); closePreview(); }
     }}>
       <div className={styles.explorerHeading}>
